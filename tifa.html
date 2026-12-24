@@ -1,0 +1,786 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Blue Christmas Dream | Tiya</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #031329;
+    color: #eff9ff;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+}
+
+.sky {
+    position: fixed;
+    inset: 0;
+    z-index: -5;
+    background:
+    radial-gradient(ellipse at 50% 100%, #174d80, transparent 60%),
+    linear-gradient(180deg, #010817, #061b3d 65%, #123d65);
+}
+
+.moon {
+    position: fixed;
+    top: 8%;
+    right: 12%;
+    height: 85px;
+    width: 85px;
+    border-radius: 50%;
+    background: #e7f6ff;
+    box-shadow: 0 0 35px #bceaff,
+                0 0 100px #7ccaff88;
+    z-index: -3;
+}
+
+.star {
+    position: fixed;
+    color: #fff;
+    pointer-events: none;
+    animation: twinkle 3s infinite alternate;
+    z-index: -2;
+}
+
+@keyframes twinkle {
+    from {opacity: .2; transform: scale(.7);}
+    to {opacity: 1; transform: scale(1.3);}
+}
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 20;
+    text-shadow: 0 0 10px #a4dcff;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+.hero {
+    min-height: 100vh;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.small-title {
+    letter-spacing: 7px;
+    font-size: 12px;
+    color: #a9d9fa;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 13vw, 110px);
+    font-weight: 400;
+    color: #d9f3ff;
+    text-shadow: 0 0 30px #81cfff;
+    margin-top: 25px;
+}
+
+.hero h2 {
+    font-size: 25px;
+    letter-spacing: 5px;
+    font-weight: 400;
+    margin-top: 10px;
+}
+
+.hero p {
+    max-width: 540px;
+    margin-top: 30px;
+    line-height: 2;
+    font-size: 20px;
+    color: #c9e6fa;
+}
+
+.scroll {
+    margin-top: 75px;
+    letter-spacing: 4px;
+    color: #a7d9f8;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% {opacity: .3;}
+}
+
+section {
+    padding: 100px 22px;
+    text-align: center;
+}
+
+.heading {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(42px, 9vw, 65px);
+    color: #ccecff;
+    font-weight: 400;
+    margin-bottom: 25px;
+    text-shadow: 0 0 20px #80caff77;
+}
+
+.description {
+    max-width: 650px;
+    margin: auto;
+    font-size: 21px;
+    line-height: 2;
+    color: #d3eafa;
+}
+
+.divider {
+    margin: 45px 0;
+    color: #a6dfff;
+    letter-spacing: 12px;
+}
+
+/* FROZEN CASTLE */
+
+.castle {
+    font-size: clamp(90px, 22vw, 160px);
+    margin: 35px 0;
+    filter: drop-shadow(0 0 30px #85d7ff);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% {transform: translateY(-15px);}
+}
+
+/* CHRISTMAS TREE */
+
+.tree {
+    font-size: clamp(100px, 25vw, 180px);
+    margin: 35px 0;
+    filter: drop-shadow(0 0 30px #80cfff);
+    animation: treeglow 3s infinite alternate;
+}
+
+@keyframes treeglow {
+    to {filter: drop-shadow(0 0 55px #b8ebff);}
+}
+
+/* ENVELOPE */
+
+.envelope-section {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.envelope {
+    position: relative;
+    width: 260px;
+    height: 175px;
+    margin: 50px auto;
+    cursor: pointer;
+    background: #9dd6f7;
+    border-radius: 5px;
+    box-shadow: 0 0 40px #6ec7ff88;
+    transition: .5s;
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #c1eaff;
+    clip-path: polygon(0 0, 50% 55%, 100% 0);
+    z-index: 3;
+    transition: .7s;
+    transform-origin: top;
+}
+
+.envelope.open:before {
+    transform: rotateX(180deg);
+}
+
+.envelope:after {
+    content: "💙";
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 32px;
+    z-index: 4;
+}
+
+.envelope.open:after {
+    opacity: 0;
+}
+
+.letter {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    height: 130px;
+    background: #f0f9ff;
+    color: #123657;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 17px;
+    transition: .7s;
+    z-index: 1;
+    padding: 10px;
+    text-align: center;
+}
+
+.envelope.open .letter {
+    transform: translateY(-120px);
+    z-index: 5;
+}
+
+.envelope-hint {
+    color: #b9e5ff;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+/* MESSAGE */
+
+.message {
+    display: none;
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 35px 25px;
+    background: linear-gradient(145deg, #e2f5ff, #a9d8f5);
+    border-radius: 8px;
+    color: #143654;
+    text-align: left;
+    box-shadow: 0 0 50px #7fcfff66;
+    animation: reveal 1s ease;
+}
+
+.message.show { display: block; }
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message h2 {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    margin-bottom: 25px;
+}
+
+.message p {
+    font-size: 19px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.signature {
+    text-align: right;
+    font-size: 21px;
+    font-style: italic;
+}
+
+/* GIFTS */
+
+.gifts {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.present {
+    background: #102e53;
+    border: 1px solid #9bd9ff66;
+    border-radius: 15px;
+    padding: 25px 20px;
+    width: 145px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.present:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 0 25px #83ceff77;
+}
+
+.present span {
+    display: block;
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.present p {
+    font-size: 16px;
+    color: #c5eaff;
+}
+
+.wish {
+    display: none;
+    margin-top: 30px;
+    font-size: 23px;
+    color: #ccecff;
+    animation: reveal .7s ease;
+}
+
+.wish.show { display: block; }
+
+/* POEM */
+
+.poem {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    border-top: 1px solid #8fd4ff66;
+    border-bottom: 1px solid #8fd4ff66;
+    font-size: 22px;
+    line-height: 2.2;
+    font-style: italic;
+    color: #d7efff;
+}
+
+/* FINAL */
+
+.final {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.final h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(50px, 11vw, 90px);
+    font-weight: 400;
+    color: #e0f6ff;
+    text-shadow: 0 0 30px #83d1ff;
+}
+
+.final p {
+    max-width: 550px;
+    margin-top: 30px;
+    font-size: 21px;
+    line-height: 2;
+    color: #c9e9fc;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    border-top: 1px solid #9ddcff33;
+    color: #9fcde9;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+@media(max-width: 500px) {
+    section {padding: 75px 18px;}
+    .message {padding: 25px 20px;}
+    .message p {font-size: 17px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky"></div>
+<div class="moon"></div>
+
+<!-- INTRODUCTION -->
+
+<header class="hero">
+
+    <div class="small-title">
+        A story beneath the winter sky
+    </div>
+
+    <h1>The Blue Christmas Dream</h1>
+
+    <h2>For Tiya 💙</h2>
+
+    <p>
+        When the world falls quiet beneath a blanket of snow,
+        when distant stars illuminate the night,
+        and when the air carries the magic of Christmas,
+        a little wish begins its journey...
+    </p>
+
+    <div class="scroll">
+        ENTER THE WINTER DREAM
+        <br><br>↓
+    </div>
+
+</header>
+
+<!-- CASTLE -->
+
+<section>
+
+    <h2 class="heading">A Kingdom of Winter</h2>
+
+    <div class="castle">🏰</div>
+
+    <p class="description">
+        Beyond the mountains of silver and beneath
+        the endless blue sky, there exists a little
+        kingdom where the stars never seem to fade.
+        <br><br>
+        The snow dances with the wind, the moon
+        watches over the sleeping world, and every
+        little light tells a story of hope.
+        <br><br>
+        Tonight, this little kingdom celebrates
+        something wonderful.
+    </p>
+
+    <div class="divider">✦ ❄ ✦</div>
+
+</section>
+
+<!-- TREE -->
+
+<section>
+
+    <h2 class="heading">The Christmas Lights</h2>
+
+    <div class="tree">🎄</div>
+
+    <p class="description">
+        Beneath the sparkling branches of a
+        Christmas tree, every little light carries
+        a wish.
+        <br><br>
+        Some wishes are for happiness,
+        some for peaceful days,
+        and some for the beautiful moments
+        we have yet to experience.
+        <br><br>
+        May every little light remind you
+        that there is always something beautiful
+        waiting around the corner.
+    </p>
+
+</section>
+
+<!-- ENVELOPE -->
+
+<section class="envelope-section">
+
+    <h2 class="heading">A Letter From Winter</h2>
+
+    <p class="description">
+        Somewhere in this frozen kingdom,
+        a letter has been waiting for its destination.
+        <br><br>
+        Perhaps it was written by the stars themselves.
+    </p>
+
+    <div class="envelope" id="envelope"
+         onclick="openEnvelope()">
+
+        <div class="letter">
+            A little message for Tiya 💙
+        </div>
+
+    </div>
+
+    <div class="envelope-hint" id="hint">
+        CLICK THE ENVELOPE TO OPEN
+    </div>
+
+    <div class="message" id="message">
+
+        <h2>Dear Tiya,</h2>
+
+        <p>
+            There is something rather beautiful
+            about Christmas. Perhaps it is the
+            sparkling lights, the quiet winter
+            evenings, or the way the world seems
+            to become a little kinder during this season.
+        </p>
+
+        <p>
+            Whatever the reason may be, I hope
+            this Christmas brings you moments
+            that make you genuinely happy.
+            Moments that turn into memories,
+            and memories that remain precious
+            long after the decorations are gone.
+        </p>
+
+        <p>
+            May you find courage when things
+            become difficult, peace when life
+            becomes overwhelming, and happiness
+            in the smallest things.
+        </p>
+
+        <p>
+            I hope the coming year opens
+            beautiful doors for you.
+            May your dreams grow bigger,
+            your efforts bear fruit,
+            and your journey be filled with
+            wonderful surprises.
+        </p>
+
+        <p>
+            Remember that even the coldest
+            winter has its own beauty.
+            Every season has something to teach,
+            and every new morning brings
+            another opportunity to begin.
+        </p>
+
+        <p>
+            So, for tonight, forget the worries
+            of tomorrow for a little while.
+            Enjoy the lights, the laughter,
+            the music, and the magic of Christmas.
+        </p>
+
+        <p>
+            You deserve a beautiful holiday,
+            Tiya. May your Christmas be filled
+            with warmth, kindness, and countless
+            reasons to smile.
+        </p>
+
+        <h2>With warmest wishes,</h2>
+
+        <div class="signature">
+            Merry Christmas! 💙
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GIFTS -->
+
+<section>
+
+    <h2 class="heading">Three Little Christmas Gifts</h2>
+
+    <p class="description">
+        Every present holds a different wish.
+        Choose one and discover what's waiting inside.
+    </p>
+
+    <div class="gifts">
+
+        <div class="present" onclick="showWish(0)">
+            <span>🎁</span>
+            <p>First Wish</p>
+        </div>
+
+        <div class="present" onclick="showWish(1)">
+            <span>🎀</span>
+            <p>Second Wish</p>
+        </div>
+
+        <div class="present" onclick="showWish(2)">
+            <span>💎</span>
+            <p>Third Wish</p>
+        </div>
+
+    </div>
+
+    <div class="wish" id="wish"></div>
+
+</section>
+
+<!-- POEM -->
+
+<section>
+
+    <h2 class="heading">A Winter Poem</h2>
+
+    <div class="poem">
+        When winter paints the skies in blue,<br>
+        And silver stars come shining through,<br>
+        May happiness find its way to you,<br>
+        And make your sweetest wishes true.<br><br>
+
+        Let every snowflake softly fall,<br>
+        And bring a little joy to all,<br>
+        May hope remain when seasons change,<br>
+        And beautiful dreams never fade.<br><br>
+
+        When Christmas lights illuminate the night,<br>
+        May your world be filled with light,<br>
+        And when the final snowflakes depart,<br>
+        May warmth remain within your heart.
+    </div>
+
+</section>
+
+<!-- ENDING -->
+
+<section class="final">
+
+    <div class="small-title">
+        A little wish to remember
+    </div>
+
+    <h2>Merry Christmas, Tiya</h2>
+
+    <p>
+        May your winter be magical,
+        your days be peaceful,
+        and your future be brighter
+        than the stars above.
+        <br><br>
+        Until another beautiful Christmas arrives,
+        keep collecting little reasons to smile.
+    </p>
+
+    <div style="font-size:45px; margin-top:40px;">
+        ❄️ 💙 🎄
+    </div>
+
+</section>
+
+<footer>
+    A LITTLE BLUE DREAM
+    <br><br>
+    MADE WITH CHRISTMAS WARMTH • 2026
+</footer>
+
+<script>
+
+// SNOWFALL
+for(let i = 0; i < 100; i++){
+
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+
+    snow.innerHTML = Math.random() > .5 ? "❄" : "·";
+
+    snow.style.left = Math.random() * 100 + "vw";
+
+    snow.style.fontSize =
+        (Math.random() * 14 + 6) + "px";
+
+    snow.style.animationDuration =
+        (Math.random() * 9 + 6) + "s";
+
+    snow.style.animationDelay =
+        (Math.random() * -15) + "s";
+
+    document.body.appendChild(snow);
+}
+
+// STARS
+for(let i = 0; i < 65; i++){
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+    star.innerHTML = "✦";
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+
+    star.style.fontSize =
+        (Math.random() * 10 + 5) + "px";
+
+    star.style.animationDelay =
+        Math.random() * 4 + "s";
+
+    document.body.appendChild(star);
+}
+
+// ENVELOPE
+let envelopeOpened = false;
+
+function openEnvelope(){
+
+    if(envelopeOpened) return;
+
+    envelopeOpened = true;
+
+    const envelope =
+        document.getElementById("envelope");
+
+    envelope.classList.add("open");
+
+    document.getElementById("hint").innerHTML =
+        "YOUR LETTER HAS ARRIVED 💙";
+
+    setTimeout(() => {
+
+        document.getElementById("message")
+            .classList.add("show");
+
+        document.getElementById("message")
+            .scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+    }, 900);
+
+}
+
+// INTERACTIVE GIFTS
+const wishes = [
+
+    "🎄 May happiness accompany you through every season of life.",
+
+    "✨ May your dreams find their way into reality, one beautiful step at a time.",
+
+    "💙 May you always find warmth, kindness, and reasons to smile, even on the coldest days."
+
+];
+
+function showWish(index){
+
+    const wish = document.getElementById("wish");
+
+    wish.classList.remove("show");
+
+    wish.innerHTML = wishes[index];
+
+    void wish.offsetWidth;
+
+    wish.classList.add("show");
+
+}
+
+</script>
+
+</body>
+</html>
